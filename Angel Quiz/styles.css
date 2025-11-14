@@ -1,0 +1,324 @@
+/* === Import Google Fonts === */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Quicksand:wght@400;600&display=swap');
+
+/* === Root Variables for Colors, Sizes, and Effects === */
+:root {
+  --text: #000000;              /* Main text color */
+  --text-dim: #333333;          /* Dimmed text color */
+  --accent: #ff9a9e;            /* Accent color (pink) */
+  --accent-2: #fad0c4;          /* Secondary accent (light pink) */
+  --border: rgba(0, 0, 0, 0.2); /* Border color with transparency */
+  --bg-start: #cc92f6b6;        /* Gradient start background */
+  --bg-end: #de9cf3c4;          /* Gradient end background */
+  --card-bg: rgba(255, 255, 255, 0.3); /* Card background with transparency */
+  --highlight: rgba(0, 0, 0, 0.1);     /* Highlight shadow */
+  --glow: rgba(0, 0, 0, 0.3);          /* Glow shadow */
+  --maxw: 900px;                /* Max width for container */
+}
+
+/* === Global Body Styles === */
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif; /* Default font */
+  background: linear-gradient(180deg, var(--bg-start), var(--bg-end)); /* Gradient background */
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* === Mystical Eye Quiz Background === */
+.quiz-background {
+  /* Background image only */
+  background-image: url('images/eye-background.png');
+  background-size: cover;       /* Cover entire area */
+  background-position: center;  /* Center the image */
+  background-repeat: no-repeat; /* Prevent tiling */
+
+  position: relative;
+  min-height: 100vh;            /* Full viewport height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow: hidden;
+
+  /* Ensure background stays behind content */
+  z-index: 0;
+}
+
+/* === Quiz Content Layer === */
+.quiz-content {
+  position: relative;
+  z-index: 2; /* Content above background */
+}
+
+
+/* === Container === */
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* === Card Styling === */
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 20px var(--highlight);
+  overflow: hidden;
+  backdrop-filter: blur(6px); /* Frosted glass effect */
+}
+
+/* === Hero Header with Rainbow Gradient === */
+header.hero {
+  padding: 28px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size: 400% 400%;
+  animation: rainbowFlow 12s ease infinite; /* Flowing rainbow effect */
+  color: #000;
+  text-shadow: 0 0 6px var(--glow);
+}
+
+/* === Rainbow Gradient Animation === */
+@keyframes rainbowFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Title Styling === */
+.title {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* === Subtitle Styling === */
+.subtitle {
+  margin: 0 0 12px;
+  color: var(--text-dim);
+  font-size: clamp(14px, 2.4vw, 18px);
+}
+
+/* === Disclaimer Box === */
+.disclaimer {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px dashed var(--border);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* === Content Grid === */
+.content {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+/* === Question Box === */
+.question {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(168, 230, 251, 0.6); /* Light blue transparent */
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 8px rgba(131, 235, 246, 0.05);
+  transition: border-color 0.3s ease;
+}
+
+/* === Question Title === */
+.q-title {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 18px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* === Options Grid === */
+.options {
+  display: grid;
+  gap: 14px;
+}
+
+/* === Option Styling === */
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(249, 39, 221, 0.318); /* Light pink */
+  border: 1px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* === Option Hover Effect === */
+.option:hover {
+  background: rgba(248, 133, 219, 0.6); /* Deeper pink */
+  border-color: var(--accent);
+}
+
+/* === Option Input Styling === */
+.option input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+/* === Option Label === */
+.opt-label {
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* === Actions Section (Buttons) === */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 24px 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* === Mystical Eye Icon Animation === */
+.eye-icon {
+  width: 24px;
+  height: 24px;
+  background-image: url('images/eye-icon.png'); 
+  background-size: cover;
+  animation: pulseEye 3s infinite ease-in-out;
+  margin-bottom: 8px;
+}
+
+/* === Eye Pulse Animation === */
+@keyframes pulseEye {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* === Primary Button Styling === */
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #000;
+  background: linear-gradient(90deg, #ff6ec4, #7873f5);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* === Button Hover Effect === */
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+/* === Secondary Button Styling === */
+.btn-secondary {
+  background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  color: #000;
+}
+
+/* === Results Section === */
+.results {
+  display: none;
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+}
+.results.visible {
+  display: block;
+}
+
+/* Results container */
+#resultsContainer {
+  display: grid;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+/* Each angel card */
+.angel {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+/* Gentle hover lift */
+.angel:hover {
+  transform: translateY(-4px);
+}
+
+/* Angel name */
+.angel h3 {
+  margin: 0 0 6px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--text);
+}
+
+/* Alias line */
+.angel small {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+/* Summary and history paragraphs */
+.angel p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Quote styling */
+.angel blockquote {
+  margin: 12px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+/* Invocation tip */
+.angel .tip {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+/* === Footer Styling === */
+footer {
+  margin-top: 32px;
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-dim);
+  border-top: 1px dashed var(--border);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  border-radius: 0 0 16px 16px;
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Optional subtle glow on hover */
+footer:hover {
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--glow);
+}
